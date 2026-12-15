@@ -58,4 +58,4 @@ npm test
 
 ## Credits
 
-Game code is available under the [MIT license](LICENSE), with thanks to Huisky. The terrain is derived from [GSI elevation tiles](https://maps.gsi.go.jp/development/ichiran.html#dem). The [route database](fuji/route.json) is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), distributed under ODbL 1.0. See [full credits](CREDITS.md) for materials, recordings and third-party licenses.
+Game code is available under the [MIT license](LICENSE). The terrain is derived from [GSI elevation tiles](https://maps.gsi.go.jp/development/ichiran.html#dem). The [route database](fuji/route.json) is © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), distributed under ODbL 1.0. See [full credits](CREDITS.md) for materials, recordings and third-party licenses.

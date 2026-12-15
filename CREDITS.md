@@ -2,8 +2,8 @@
 
 ## Source code and models
 
-Mountain Hours grew out of the Mount Fuji work in Huisky’s Cold Smoke ski project.
-The game code, generators, shaders and utilities retain the MIT notice, copyright © 2026 Huisky.
+Mountain Hours grew out of the Mount Fuji work in KUN’s Cold Smoke ski project.
+The game code, generators, shaders and utilities retain the MIT notice, copyright © 2026 KUN.
 Keep the full [MIT license](https://github.com/attention-alpha/mountain-hours/blob/main/LICENSE) with copies or substantial portions of the software.
 The model generators in `fuji/rocks.py` and `fuji/sculpt.py` create the rock and guardian meshes.
 The shrine, huts, vegetation, props and hikers are modeled in code.

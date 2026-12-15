@@ -46,4 +46,4 @@ npm run serve
 
 欢迎提交路况观察、可再分发的声音、翻译与低功耗优化。[贡献指南](CONTRIBUTING.md) · [线路和模型说明](fuji/README.md) · [渲染架构](docs/architecture.md) · [测试指南](docs/testing.md)
 
-代码沿用 [MIT 许可](LICENSE) 与 Huisky 的署名。高程由日本国土地理院标高瓦片加工生成。步道与建筑数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，按 ODbL 1.0 分发。详见[素材和许可](CREDITS.md)。
+代码采用 [MIT 许可](LICENSE)。高程由日本国土地理院标高瓦片加工生成。步道与建筑数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，按 ODbL 1.0 分发。详见[素材和许可](CREDITS.md)。
