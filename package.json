@@ -1,0 +1,24 @@
+{
+  "name": "mountain-hours",
+  "version": "0.1.0",
+  "private": true,
+  "description": "山の時 · Mountain Hours · A quiet walk on Mount Fuji, in the browser.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node fuji/build.js && node tools/serve.cjs dist/fuji",
+    "build": "node fuji/build.js --standalone",
+    "build:fuji": "node fuji/build.js",
+    "build:all": "node fuji/babylon/build.mjs",
+    "build:release": "node fuji/babylon/build.mjs --release",
+    "setup:summit": "npm --prefix fuji/babylon ci --ignore-scripts --no-audit --no-fund",
+    "serve": "node tools/serve.cjs dist/fuji",
+    "serve:release": "node tools/serve.cjs dist/fuji-public",
+    "test": "node fuji/test.js && node --test fuji/babylon/test.mjs test/distribution.test.cjs",
+    "test:browser": "node tools/check-browser.cjs",
+    "test:endurance": "node tools/summit-endurance.cjs",
+    "test:hike": "node tools/hike-endurance.cjs"
+  }
+}

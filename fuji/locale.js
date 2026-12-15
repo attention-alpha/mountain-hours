@@ -1,0 +1,266 @@
+// Keep postcard indices and the original persisted cairn strings language independent.
+const words = {
+  素材来源与许可: ['クレジットとライセンス', 'Credits and licenses'],
+  山时: ['山の時', 'Mountain Hours'],
+  '到达山顶后可自由散步、休息，欣赏火山口。': [
+    '山頂では自由に歩き、ひと休みしたり火口を眺めたりできます。',
+    'Explore the summit, take a break or look into the crater.',
+  ],
+  '神社到火山口 · 单人体验 ↗': ['神社から火口へ · 一人で散策 ↗','Shrine to crater · Solo walk ↗'],
+  昼夜循环到终点后: ['昼夜サイクル到着後', 'After arrival in Day & night'],
+  休息一分钟再出发: ['1分後に再出発', 'Restart after 1 min'],
+  留下看风景: ['そのまま眺める', 'Stay for the view'],
+  山顶商店: ['山頂売店', 'Shops'],
+  火山口: ['お鉢', 'Crater'],
+  再叠一块: ['石を重ねる', 'Add a stone'],
+  石塔已满: ['完成', 'Complete'],
+  叠好石塔: ['石を重ねました', 'Stone added'],
+  放一块石头: ['石を置く', 'Place a stone'],
+  脚步声: ['足音', 'Footsteps'],
+  只听环境: ['環境音のみ', 'Ambience only'],
+  轻声: ['小さめ', 'Quiet'],
+  柔和: ['やわらか', 'Soft'],
+  清晰: ['はっきり', 'Clear'],
+  '富士山 · 吉田上行线': ['富士山・吉田ルート', 'Mount Fuji · Yoshida Trail'],
+  富士山三维地形: ['富士山の立体地形', '3D terrain of Mount Fuji'],
+  夏山: ['夏山', 'Summer'],
+  冬富士: ['冬富士', 'Winter'],
+  富士山: ['富士山', 'Mt. Fuji'],
+  吉田上行线: ['吉田ルート', 'Yoshida Trail'],
+  五合目至山顶: ['五合目から山頂へ', '5th Station to summit'],
+  '设置起点、天气和速度': ['出発地・天候・速さを選択', 'Choose start, weather and pace'],
+  选择起点与天气: ['出発地と天候を選ぶ', 'Choose route and weather'],
+  自动登山: ['自動登山', 'Auto hike'],
+  '读取地形…': ['地形を読込中…', 'Loading…'],
+  从五合目重新出发: ['五合目からやり直す', 'Restart at the 5th Station'],
+  地理数据与说明: ['地図・音源と注意事項', 'Sources and notes'],
+  地形由: ['地形データ ', 'Terrain from '],
+  '国土地理院 · 地理院タイル（標高）': ['国土地理院・地理院タイル（標高）', 'GSI Japan elevation tiles'],
+  '加工生成。步道与山屋 ©': ['を加工。登山道・山小屋 ©', '. Trails and huts ©'],
+  下载衍生数据: ['派生データをダウンロード', 'Download derived data'],
+  '。': ['。', '.'],
+  按: [' ', 'Based on the '],
+  官方参考: ['公式ガイド', 'official guide'],
+  '的约 6.8 km、6 小时分配吉田上行时间。大砂走为单独的模拟下行段。仅供游戏，不能用于实地导航。': [
+    'に基づき吉田ルートは約6.8 km、6時間で設定。大砂走りは別の下山コースです。実際の登山には使用できません。',
+    ', the ascent models 6.8 km in 6 hours. Osunabashiri is a separate descent. Simulation only. Do not use for navigation.',
+  ],
+  '声音与材质 · Fantozzi、TinyWorlds、Corsica_S、qubodup、facemusic、Poly Haven（CC0）': [
+    '音源と素材 · Fantozzi、TinyWorlds、Corsica_S、qubodup、facemusic、Poly Haven（CC0）',
+    'Audio & textures · Fantozzi, TinyWorlds, Corsica_S, qubodup, facemusic, Poly Haven (CC0)',
+  ],
+  行程设置: ['山行設定', 'Trip settings'],
+  关闭: ['閉じる', 'Close'],
+  起点: ['出発地', 'Start'],
+  '吉田线 · 上行': ['吉田ルート・登り', 'Yoshida · ascent'],
+  '五合目 · 全程': ['五合目・全行程', '5th Station · full hike'],
+  '泉之泷 · 林间小径': ['泉ヶ滝・林道', 'Izumigataki · forest'],
+  '六合目 · 砂砾坡': ['六合目・砂礫の斜面', '6th Station · gravel'],
+  '七合目 · 熔岩岩场': ['七合目・溶岩の岩場', '7th Station · lava'],
+  '八合目 · 山屋群': ['八合目・山小屋', '8th Station · huts'],
+  '本八合目 · 云海': ['本八合目・雲海', 'Original 8th · clouds'],
+  '九合目 · 登顶段': ['九合目・山頂へ', '9th Station · final climb'],
+  '御殿场线 · 下行': ['御殿場ルート・下り', 'Gotemba · descent'],
+  '大砂走 · 火山砂坡': ['大砂走り・火山砂', 'Osunabashiri · sand'],
+  光景: ['空模様', 'Sky'],
+  '昼夜循环 · 自动观景': ['昼夜サイクル', 'Day & night'],
+  月夜与星河: ['月夜と天の川', 'Moon & stars'],
+  流云至日落: ['流れる雲と夕日', 'Clouds to sunset'],
+  黎明与日出: ['夜明けと御来光', 'Sunrise'],
+  日落与暮色: ['夕日と薄暮', 'Dusk'],
+  雷雨后放晴: ['雷雨のち晴れ', 'Clearing skies'],
+  山中雷暴: ['山の雷雨', 'Thunderstorm'],
+  节奏: ['ペース', 'Pace'],
+  '昼夜循环每 16 分钟一天，自动抵达后可选择停留或再出发。从五合目走完全程，可领取纪念证书。天气和时间为模拟效果。冬季沿用夏季轨迹，仅供虚拟体验。雷暴含闪光与雷声。':
+    [
+      '昼夜は16分で一周。到着後の過ごし方を選べます。山頂で動くとそのまま滞在できます。五合目からの完走で記念証を進呈。時刻・天候は演出で、冬も夏道を使用します。雷光・雷鳴にご注意ください。',
+      'A day lasts 16 minutes. Choose whether to stay or restart. Move to stay. Complete the hike from Station 5 for a certificate. Simulated weather and time. Winter follows the summer trail. Storms include lightning and thunder.',
+    ],
+  确定: ['決定', 'Apply'],
+  '回正视角 (C)': ['進行方向に戻す (C)', 'Recenter (C)'],
+  面向步道: ['登山道に向き直る', 'Face the trail'],
+  路线图与进度: ['地図と進捗', 'Map and progress'],
+  留一座石塔: ['ケルンを積む', 'Leave a cairn'],
+  开始行走: ['歩く', 'Walk'],
+  切换环境音: ['音声の切り替え', 'Toggle sound'],
+  保存并返回: ['保存して戻る', 'Save & exit'],
+  更改行进倍率: ['速さの変更', 'Change pace'],
+  切换光景: ['空模様を変える', 'Change sky'],
+  穿梭到沿途任意位置: ['好きな地点に移動', 'Jump along the trail'],
+  到这里: ['ここへ', 'Go here'],
+  沿步道穿梭: ['移動先を選択', 'Choose a point'],
+  '拖动滑杆或点地图选位置。穿梭不计入登顶，原进度会保留。': [
+    'スライダーか地図で地点を選択。移動後は登頂記録の対象外です。元の進捗は保存されます。',
+    'Drag or tap the map. Jumps preserve your hike and do not earn a certificate.',
+  ],
+  回到原行程: ['元の山行に戻る', 'Return to my hike'],
+  查看登顶证书: ['登頂記念証を見る', 'View certificate'],
+  返回步道: ['登山道に戻る', 'Back to trail'],
+  留下石塔: ['ケルンを残す', 'Leave a cairn'],
+  '下次用这个浏览器经过这里时，你会遇见这座石塔和它留的话。': [
+    '同じブラウザでここを通ると、ケルンとメッセージが見つかります。',
+    'Revisit in this browser to find your cairn and message.',
+  ],
+  复制此刻的风景链接: ['今の景色のリンクをコピー', 'Copy view link'],
+  '同一地点、朝向和天空。先在这里留下石塔，还可以一起分享鼓励。': [
+    '同じ景色とケルンの言葉を共有できます。',
+    'Share your view and a cairn message.',
+  ],
+  风景链接: ['景色のリンク', 'View link'],
+  登顶证书: ['登頂記念証', 'Summit certificate'],
+  '署名（选填，仅在本机）': ['お名前（任意・端末内のみ）', 'Name (optional, local only)'],
+  证书署名: ['記念証のお名前', 'Certificate name'],
+  保存证书图片: ['画像を保存', 'Save image'],
+  '回头看看，已经走了这么远。': ['振り返ってみて。ここまで来たよ。', 'Look back. See how far you’ve come.'],
+  '慢一点，跟着自己的呼吸。': ['呼吸に合わせて、ゆっくり。', 'Take your time. Follow your breath.'],
+  '风很大，山顶见。': ['風が強いね。山頂で会おう。', 'Windy up here. See you at the summit.'],
+  '这一段的云很好看。': ['ここからの雲がきれいだね。', 'The clouds are beautiful from here.'],
+  高程数据不完整: ['標高データが不足しています', 'Incomplete elevation data'],
+  五合目: ['五合目', '5th Station'],
+  泉之泷: ['泉ヶ滝', 'Izumigataki'],
+  六合目: ['六合目', '6th Station'],
+  七合目: ['七合目', '7th Station'],
+  八合目: ['八合目', '8th Station'],
+  本八合目: ['本八合目', 'Original 8th'],
+  御来光馆: ['御来光館', 'Goraikōkan'],
+  九合目: ['九合目', '9th Station'],
+  吉田口山顶: ['吉田口山頂', 'Yoshida summit'],
+  大砂走入口: ['大砂走り入口', 'Sand run'],
+  砂坡终点: ['大砂走り終点', 'End of descent'],
+  ' 小时': ['時間', ' hr'],
+  ' 分钟': ['分', ' min'],
+  继续徒步: ['山行を再開', 'Resume hike'],
+  自由环顾: ['自由に歩く', 'Explore'],
+  继续观景: ['自動で再開', 'Resume tour'],
+  自动下行: ['自動下山', 'Auto descent'],
+  从所选起点重新出发: ['出発地からやり直す', 'Restart at selected point'],
+  御殿场下行线: ['御殿場ルート', 'Gotemba Trail'],
+  '行程设置 · ': ['山行設定 · ', 'Settings · '],
+  '海拔 ': ['標高 ', 'Elevation '],
+  ' km · 全段约 ': [' km · 約 ', ' km · about '],
+  已静音: ['消音しました', 'Muted'],
+  环境音已开启: ['環境音をオンにしました', 'Sound on'],
+  下行记录: ['下山記録', 'Descent'],
+  登顶记录: ['登頂記録', 'Summit log'],
+  停下: ['止まる', 'Stop'],
+  '自动观景中 · 轻触唤回操作 · 拖动环顾': [
+    '自動歩行中 · タップで操作 · ドラッグで見回す',
+    'Auto hike · Tap for controls · Drag to look',
+  ],
+  '拖动环顾 · 轻点罗盘回正': ['ドラッグで見回す · 左下で移動', 'Drag to look · Move with the pad'],
+  'W/S 前后 · A/D 横移 · ← → 转向 · C 回正': [
+    'W/S 前後 · A/D 横移動 · ← → 見回す · C 正面',
+    'W/S walk · A/D strafe · Arrows turn · C recenter',
+  ],
+  '离线版仅保存在本机。': ['オフラインでは端末内にのみ保存されます。', 'Offline · saved on this device only.'],
+  '分享当前地点、视角与天空。先在这里留石塔，链接会带上那句话。': [
+    '今の景色を共有。ケルンを積むとその言葉も届きます。',
+    'Share your view. Leave a cairn here first to include its message.',
+  ],
+  '穿梭时的石塔只在本次观景中保留。': ['移動中のケルンは今回限りです。', 'Cairns during a visit are temporary.'],
+  已复制风景与石塔链接: ['ケルン付きリンクをコピーしました', 'View and cairn copied'],
+  已复制风景链接: ['景色のリンクをコピーしました', 'View link copied'],
+  选中链接即可复制: ['リンクを選んでコピーしてください', 'Select and copy the link'],
+  '已在此处放置临时石塔 · 可分享': ['仮のケルンを積みました · 共有できます', 'Temporary cairn placed · ready to share'],
+  '已在这里留下石塔 · 本机保存': ['ケルンを端末に保存しました', 'Cairn saved on this device'],
+  '本次有效，浏览器未能保存': ['今回限り · 保存できませんでした', 'Session only · storage unavailable'],
+  ' km · 海拔 ': [' km · 標高 ', ' km · Elevation '],
+  已走完大砂走: ['大砂走りを完走', 'Descent complete'],
+  '御殿场 · 大砂走': ['御殿場・大砂走り', 'Gotemba · Sand run'],
+  已抵达吉田口山顶: ['吉田口山頂に到着', 'Yoshida summit reached'],
+  '已走 ': ['歩行 ', 'Hiked '],
+  '模拟行进 ': ['行動時間 ', 'Trail time '],
+  ' 时 ': ['時間 ', ' h '],
+  ' 分': ['分', ' min'],
+  '穿梭观景 · ': ['移動先 · ', 'Visiting · '],
+  不计入登顶: ['登頂記録対象外', 'No certificate'],
+  '下一站 · ': ['次は ', 'Next · '],
+  久须志神社附近: ['久須志神社付近', 'Kusushi Shrine'],
+  '距终点约 ': ['終点まで約 ', 'To end · '],
+  '距登顶约 ': ['山頂まで約 ', 'To top · '],
+  留在终点: ['終点に滞在', 'Stay here'],
+  留在山顶: ['山頂に滞在', 'Stay at summit'],
+  '来自山友的风景 · 拖动环顾': ['仲間からの景色 · ドラッグで見回す', 'A hiker’s view · Drag to look'],
+  '穿梭观景 · 原行程已保留': ['移動しました · 元の山行は保存済み', 'Visiting · hike preserved'],
+  已返回原行程: ['元の山行に戻りました', 'Back on your hike'],
+  返回首页: ['ホームへ', 'Home'],
+  '登顶成功 · 打开地图领取证书': ['登頂おめでとう！地図から記念証をどうぞ', 'Summit reached · Certificate in map'],
+  '大砂走 · 已走完下行段': ['大砂走り · 下山完了', 'Sand descent complete'],
+  抵达吉田口山顶: ['吉田口山頂に到着', 'Yoshida summit reached'],
+  '穿梭 · ': ['移動先 · ', 'Visit · '],
+  '石塔 · ': ['ケルン · ', 'Cairn · '],
+  '加载失败，请刷新': ['読み込めません。再読み込みしてください', 'Load failed. Please refresh.'],
+  '富 士 山 登 顶 纪 念': ['富 士 山 登 頂 記 念', 'Mount Fuji · Summit'],
+  山行者: ['登山者', 'Hiker'],
+  '由五合目出发，走完全程，抵达吉田口山顶': [
+    '五合目から吉田ルートを歩き、山頂に到着',
+    'Completed the Yoshida Trail from the 5th Station',
+  ],
+  夏富士: ['夏富士', 'Summer'],
+  '虚拟登山纪念  ·  MOUNTAIN HOURS': ['バーチャル登山記念  ·  MOUNTAIN HOURS', 'VIRTUAL ASCENT  ·  MOUNTAIN HOURS'],
+  北: ['北', 'N'],
+  东北: ['北東', 'NE'],
+  东: ['東', 'E'],
+  东南: ['南東', 'SE'],
+  南: ['南', 'S'],
+  西南: ['南西', 'SW'],
+  西: ['西', 'W'],
+  西北: ['北西', 'NW'],
+  山顶广场: ['山頂広場', 'Summit plaza'],
+  坐下: ['座る', 'Sit'],
+  起身: ['立つ', 'Stand'],
+  喝水: ['水を飲む', 'Drink'],
+  挥手: ['手を振る', 'Wave'],
+  移动: ['移動', 'Move'],
+  山顶散步: ['山頂を歩く', 'Explore summit'],
+  人在线: ['人が滞在中', ' online'],
+  正在连接: ['接続中', 'Connecting'],
+  离线观景: ['オフライン', 'Offline'],
+  山友向你挥手: ['仲間が手を振っています', 'A hiker waved to you'],
+  你挥了挥手: ['手を振りました', 'You waved'],
+  喝了一口水: ['水をひと口飲みました', 'A sip of water'],
+  '已坐下 · 再点起身': ['ひと休み · 立つボタンで再開', 'Resting · Stand to walk'],
+  '山顶自由活动 · 移动可留下': ['山頂広場 · 動くとここに滞在できます', 'Summit plaza · Move to stay'],
+  '山顶 · 自由活动': ['山頂広場・自由散策', 'Summit · explore'],
+  '到达山顶后可自由散步，匿名加入实时大厅。': [
+    '山頂では自由に歩き、匿名で仲間と交流できます。',
+    'Explore the summit and join other hikers anonymously.',
+  ],
+  '请使用支持 WebGL 2 的浏览器': ['WebGL 2 対応のブラウザをご利用ください', 'Please use a WebGL 2 browser'],
+};
+let language = 'ja';
+try {
+  const saved = localStorage.getItem('fuji.lang');
+  if (['ja', 'en', 'zh'].includes(saved)) language = saved;
+} catch {}
+const viewLanguage = new URLSearchParams(location.search).get('lang');
+if (['ja', 'en', 'zh'].includes(viewLanguage)) language = viewLanguage;
+function tr(key) {
+  return language === 'zh' ? key : (words[key]?.[language === 'ja' ? 0 : 1] ?? key);
+}
+function bindLanguage() {
+  const apply = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (node.parentElement.closest('script,style')) continue;
+    const key = node.nodeValue.trim().replace(/\s+/g, ' ');
+    if (words[key]) apply.push(() => (node.nodeValue = tr(key)));
+  }
+  for (const attr of ['title', 'aria-label', 'placeholder', 'label']) {
+    for (const el of document.querySelectorAll('[' + attr + ']')) {
+      const key = el.getAttribute(attr);
+      if (words[key]) apply.push(() => el.setAttribute(attr, tr(key)));
+    }
+  }
+  return () => {
+    document.documentElement.lang = language === 'zh' ? 'zh-Hans' : language;
+    document.title = tr('山时') + ' · ' + tr('富士山 · 吉田上行线');
+    const study = document.getElementById('summitStudy');
+    if (study) study.href = './summit/?lang=' + language;
+    for (const fn of apply) fn();
+    for (const input of document.querySelectorAll('.language')) input.value = language;
+  };
+}
+const translatePage = bindLanguage();
+translatePage();

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#161c22">
+  <link rel="icon" href="data:,">
+  <title>山の時 · 富士山・久須志神社から火口へ</title>
+  <style>
+  *{box-sizing:border-box}
+  :root{color-scheme:dark;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;color:#fffefa;background:#171c24;--edge:clamp(18px,3vw,48px);--hair:1px solid #fffbef38}
+  body{margin:0;overflow:hidden}
+  #view,#load,#ui,.vignette{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+  #view{cursor:grab}
+  #view:active{cursor:grabbing}
+  .vignette{pointer-events:none;background:linear-gradient(#1317216b,transparent 22%,transparent 73%,#1113198a);opacity:.96}
+  button,select,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  button,select{border:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.05em;background:transparent;white-space:nowrap;padding:0}
+  button:hover,select:hover,a:hover{color:#ffe0b0}
+  button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #ffc986;outline-offset:4px}
+  svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65}
+  #ui{pointer-events:none;opacity:0;transition:opacity .65s}
+  body.ready:not(.quiet) #ui{opacity:1}
+  body.ready:not(.quiet) #ui :is(button,select,a,#stick){pointer-events:auto}
+  .quiet #view{cursor:none}
+  .quiet .vignette{opacity:.2}
+  header,footer{display:flex;position:absolute;left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));align-items:center;justify-content:space-between}
+  header{top:calc(env(safe-area-inset-top) + var(--edge));gap:10px}
+  footer{bottom:calc(env(safe-area-inset-bottom) + var(--edge));align-items:end}
+  .lockup,.row,.glass{display:flex;align-items:center}
+  .lockup{gap:13px;text-shadow:0 1px 12px #1413128c}
+  .seal{width:39px;height:43px;background:#a9422bde;border-radius:3px;color:#fff8e8;display:grid;place-items:center}
+  .seal svg{width:32px;height:32px;stroke-width:1.15}
+  small{display:block;font:600 10px/1.35 ui-sans-serif,system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+  h1{font:500 clamp(19px,2.4vw,27px)/1.37 "Hiragino Mincho ProN","YuMincho",serif;margin:3px 0 0;letter-spacing:.055em}
+  .glass{border:var(--hair);border-radius:25px;background:#10172273;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .glass button{width:44px;height:44px}
+  .glass .bar{flex:none;height:16px;border-left:var(--hair)}
+  .glass .time{width:auto;padding:0 17px;letter-spacing:.07em;font-size:13px;font-variant-numeric:tabular-nums}
+  #actions{position:absolute;bottom:calc(env(safe-area-inset-bottom) + var(--edge));left:50%;transform:translateX(-50%);display:flex;gap:8px}
+  #play{color:#282b2e;background:#fffcf3eb;border-radius:28px;height:48px;padding:0 22px;font-size:14px;font-weight:600;box-shadow:0 3px 20px #0d131b20}
+  #play:hover{background:white}
+  #play svg{width:15px;height:15px;fill:currentColor}
+  #play[aria-pressed="true"]{background:#0c141c8a;border:var(--hair);color:#fff}
+  #route{position:absolute;bottom:calc(env(safe-area-inset-bottom) + var(--edge) + 66px);left:50%;transform:translateX(-50%);width:min(240px,50%);height:2px;border-radius:2px;background:#ffffff36}
+  #route i{display:block;height:100%;background:#fff7dc;width:0;box-shadow:0 0 6px #ffd6a9}
+  #hint,.credit{font-size:12px;line-height:1.8;opacity:.87;text-shadow:0 1px 6px #0009}
+  #hint{max-width:28vw}
+  .credit{letter-spacing:.16em;font-size:10px}
+  #stick{display:none;position:absolute;bottom:calc(92px + env(safe-area-inset-bottom));left:max(27px,env(safe-area-inset-left));border:var(--hair);border-radius:50%;width:92px;height:92px;align-items:center;justify-content:center;background:#0002;touch-action:none}
+  #stick i{background:#fffc;border-radius:50%;width:29px;height:29px}
+  #load{display:grid;place-content:center;text-align:center;gap:14px;background:radial-gradient(circle at 50% 110%,#87533d,#2c383f 58%,#16212c);transition:opacity .5s}
+  #load svg{width:65px;height:65px;margin:auto;color:#fff8e9;stroke-width:1}
+  #load span{font:17px serif;letter-spacing:.12em}
+  #load i{height:2px;background:#e7bd91;transform-origin:left;animation:scale 2.6s ease-in-out infinite}
+  @keyframes scale{0%{transform:scaleX(.04)}65%,100%{transform:scaleX(1)}100%{opacity:0}}
+  .ready #load{opacity:0;pointer-events:none;visibility:hidden}
+  #lighting button:last-child:nth-child(odd){grid-column:1/-1}
+  dialog{background:#19212aeb;color:#fffef9;border:var(--hair);border-radius:22px;padding:21px 23px;width:min(384px,calc(100vw - 28px));max-height:88dvh;-webkit-backdrop-filter:blur(23px);backdrop-filter:blur(23px)}
+  dialog::backdrop{background:#10162037}
+  .row{justify-content:space-between;gap:8px}
+  dialog .title{font-size:19px;font-weight:600}
+  dialog button{min-height:42px}
+  dialog .row button{min-width:36px}
+  dialog h2{font-size:12px;color:#e8c599;margin:17px 0 8px;font-weight:500;letter-spacing:.07em}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .grid button,select{background:#ffffff0b;border:1px solid #ffffff1f;border-radius:10px;font-size:13px;white-space:normal;padding:5px 7px}
+  .grid button[aria-pressed="true"]{background:#efd1aa1b;border-color:#e8c59999;color:#ffdeb5}
+  details{font-size:11px;color:#d8dcde;line-height:1.8;margin-top:16px}
+  summary{cursor:pointer}
+  #standard{display:block;text-align:center;margin:20px 0 3px;padding:12px 4px;border-top:var(--hair);font-size:13px}
+  [hidden]{display:none!important}
+  @media(pointer:coarse),(max-width:720px){
+    #stick{display:flex}#hint{display:none}.credit{display:none}.glass button{width:39px;height:42px}
+    .glass .time{padding:0 10px;font-size:12px}.glass .time svg{display:none}
+    h1{font-size:17px;letter-spacing:0}small{font-size:9px;letter-spacing:.14em}.seal{width:32px;height:36px}.lockup{gap:8px}
+    header{align-items:flex-start}#actions{bottom:calc(env(safe-area-inset-bottom) + 25px)}
+  }
+  @media(max-width:430px){.seal{display:none}.lockup{max-width:47vw}h1{font-size:16px}small{letter-spacing:.09em}}
+  @media(max-height:470px){:root{--edge:12px}#stick{bottom:max(12px,env(safe-area-inset-bottom));width:78px;height:78px}#actions{bottom:14px}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0">
+<defs>
+ <symbol id="peak" viewBox="0 0 36 36"><path d="M2 27 Q11 22 15 13 L21 13 Q25 22 34 27 M9 22 L14 21 L16 19 L18 21 L20 18 L24 22 L27 22 M6 29H30"/><circle cx="9" cy="11" r="3.3"/></symbol>
+ <symbol id="start" viewBox="0 0 24 24"><path d="M6 3L20 12 6 21Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4H9V20H6ZM15 4H18V20H15Z"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6V12L16 14"/></symbol>
+ <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 9Q19 12 16 15 M19 6Q25 12 19 18"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 9L22 15 M16 15L22 9"/></symbol>
+ <symbol id="more" viewBox="0 0 24 24"><path d="M4 7H12M16 7H20M4 17H8M12 17H20"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+</defs>
+</svg>
+<canvas id="view" tabindex="0"></canvas>
+<div id="ui">
+ <div class="vignette"></div>
+ <header>
+  <div class="lockup"><div class="seal"><svg><use href="#peak"/></svg></div><div><small>Fuji · <span id="height"></span> m</small><h1 id="place"></h1></div></div>
+  <div class="glass">
+   <button id="light" class="time"><svg><use href="#clock"/></svg><span id="hour"></span></button>
+   <i class="bar"></i><button id="sound"><svg><use href="#mute"/></svg></button>
+   <i class="bar"></i><button id="menu"><svg><use href="#more"/></svg></button>
+  </div>
+ </header>
+ <footer><div id="hint"></div><span class="credit">BABYLON.JS</span></footer>
+ <div id="route" hidden><i></i></div>
+ <div id="actions">
+  <button id="play"><svg><use href="#start"/></svg><span></span></button>
+  <div class="glass"><button id="focus"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 7L13 13L7 16L10 10Z"/></svg></button></div>
+ </div>
+ <div id="stick" aria-hidden="true"><i></i></div>
+</div>
+<dialog id="settings">
+ <div class="row"><span class="title" id="title"></span>
+  <select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh">中文</option></select>
+  <button id="back" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+ </div>
+ <h2 id="views"></h2>
+ <div class="grid" id="spots"></div>
+ <h2 id="sky"></h2><div class="grid" id="lighting"></div>
+ <a id="standard" href="../"></a>
+ <details><summary id="credits"></summary>
+  <p id="notice"></p>
+  <p><a id="compare" href="./compare/" target="_blank" rel="noopener"></a></p>
+  <p>出典 <a href="https://maps.gsi.go.jp/development/" target="_blank" rel="noreferrer">国土地理院</a> 地理院タイル（標高）を加工して作成<br>© <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · <a href="../route.json" download="route.json">route.json ↓</a></p>
+  <p><a href="./Babylon-Apache-2.txt">Babylon.js</a> (<a href="./Babylon-NOTICE.txt">NOTICE</a>) · <a href="./LICENSE.txt">Mountain Hours · MIT</a><br>CC0 · Poly Haven, Fantozzi, TinyWorlds, Corsica_S, qubodup, facemusic · <a href="../CREDITS.md" target="_blank" rel="noopener">Credits</a></p>
+  <!--HOST_LINKS-->
+ </details>
+</dialog>
+<div id="load"><svg><use href="#peak"/></svg><span id="status" role="status">富士山</span><i></i><a href="../" id="exit" hidden>登山版へ · Full hike · 返回登山版</a></div>
+<script>
+  // Remain navigable if the module is missing or a driver stalls during shader compilation.
+  setTimeout(function(){document.getElementById('exit').hidden=false},12000);
+</script>
+<noscript><a style="position:fixed;bottom:20px;left:20px" href="../">JavaScript が必要です · JavaScript required</a></noscript>
+<script type="module" src="main.js"></script>
+</body></html>

@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <title>山の時 · 富士山・吉田ルート</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #162737;
+        color: #fff;
+        font:
+          14px/1.5 'Helvetica Neue',
+          system-ui,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        user-select: none;
+        -webkit-user-select: none;
+        overscroll-behavior: none;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        padding: 0;
+        touch-action: manipulation;
+        letter-spacing: 0.035em;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #ffe199;
+        outline-offset: 3px;
+      }
+      button:hover {
+        filter: brightness(1.16);
+      }
+      a {
+        color: inherit;
+      }
+      svg {
+        display: block;
+        width: 21px;
+        height: 21px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.65;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #world,
+      #home,
+      #hud {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      #world {
+        cursor: grab;
+      }
+      #world:active {
+        cursor: grabbing;
+      }
+      #home,
+      #hud {
+        --x: max(5.6vw, env(safe-area-inset-left));
+        --y: max(5vh, env(safe-area-inset-top));
+        pointer-events: none;
+        background: linear-gradient(90deg, #081b2e92, transparent 66%), linear-gradient(0deg, #07172596, transparent 44%);
+      }
+      button,
+      select,
+      summary,
+      details {
+        pointer-events: auto;
+      }
+      #home {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: var(--y) var(--x);
+      }
+      .brand {
+        position: absolute;
+        top: var(--y);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+      }
+      .brand svg {
+        width: 36px;
+        height: 27px;
+        stroke-width: 1.2;
+      }
+      h1 {
+        font-family: 'Songti SC', 'Hiragino Mincho ProN', 'Noto Serif CJK SC', serif;
+        font-size: clamp(74px, 8.3vw, 143px);
+        font-weight: 500;
+        margin: 0;
+        line-height: 1.26;
+        letter-spacing: 0.13em;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.29em;
+        color: #ffdf92;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .eyebrow:before {
+        content: '';
+        width: 24px;
+        height: 2px;
+        background: currentColor;
+      }
+      #meta {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 15px;
+        letter-spacing: 0.09em;
+      }
+      #meta i {
+        height: 13px;
+        width: 1px;
+        background: #ffffff77;
+      }
+      .actions {
+        margin-top: clamp(35px, 8vh, 90px);
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      .primary,
+      .pill,
+      .round,
+      select {
+        border-radius: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 0 22px;
+        white-space: nowrap;
+      }
+      .primary {
+        background: #ffda80;
+        color: #15232c;
+        font-weight: 650;
+        padding: 0 26px;
+      }
+      .primary svg {
+        width: 19px;
+      }
+      .pill,
+      .round,
+      select,
+      dialog {
+        background: #111e27b8;
+        backdrop-filter: blur(12px);
+        border: 1px solid #ffffff32;
+        color: white;
+      }
+      .round {
+        width: 46px;
+        min-height: 46px;
+        padding: 0;
+      }
+      select {
+        padding: 0 14px;
+        appearance: auto;
+        font-size: 13px;
+      }
+      #reset {
+        margin-top: 16px;
+        width: max-content;
+        text-decoration: underline;
+      }
+      #info {
+        position: absolute;
+        bottom: max(20px, env(safe-area-inset-bottom));
+        left: var(--x);
+        right: var(--x);
+        font-size: 11px;
+        color: #ffffffc9;
+        line-height: 1.9;
+      }
+      #info summary {
+        width: max-content;
+        cursor: pointer;
+      }
+      #info[open] {
+        padding: 16px;
+        background: #101923e8;
+        border-radius: 15px;
+        max-width: 500px;
+      }
+      #hud {
+        --x: max(24px, env(safe-area-inset-left));
+        --y: max(24px, env(safe-area-inset-top));
+        background: linear-gradient(#091b2d70, transparent 20%, transparent 78%, #03101c55);
+      }
+      #meter {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        text-shadow: 0 1px 8px #0008;
+      }
+      #alt {
+        font-size: 28px;
+        line-height: 1.05;
+        font-weight: 500;
+        letter-spacing: 0.035em;
+      }
+      #where {
+        font-size: 12px;
+        letter-spacing: 0.11em;
+        margin-top: 6px;
+      }
+      #compass {
+        position: absolute;
+        left: 50%;
+        top: var(--y);
+        transform: translateX(-50%);
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        text-shadow: 0 2px 4px black;
+        padding: 0 12px;
+      }
+      #arrow {
+        width: 17px;
+        height: 20px;
+        fill: #ffda80;
+        stroke: #ffe29e;
+        filter: drop-shadow(0 1px 3px #0008);
+      }
+      #mapButton {
+        position: absolute;
+        top: var(--y);
+        right: var(--x);
+      }
+      footer {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: max(30px, env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      #notice {
+        position: absolute;
+        bottom: calc(max(30px, env(safe-area-inset-bottom)) + 72px);
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 90%;
+        width: max-content;
+        text-align: center;
+        background: #11192099;
+        padding: 7px 16px;
+        border-radius: 25px;
+        font-size: 13px;
+        pointer-events: none;
+      }
+      #notice:empty {
+        display: none;
+      }
+      dialog {
+        width: min(398px, 92vw);
+        border-radius: 22px;
+        padding: 25px;
+        max-height: 92dvh;
+        background: #10212bf2;
+      }
+      dialog::backdrop {
+        background: #06111c42;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: 0.08em;
+        margin: 0;
+        font-weight: 500;
+      }
+      #chart {
+        width: 100%;
+        height: auto;
+        display: block;
+        margin: 16px 0;
+        border-radius: 12px;
+        background: #172f3b;
+      }
+      header,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .row {
+        margin: 10px 0;
+        font-size: 13px;
+        color: #d1d9da;
+      }
+      .row b {
+        font-weight: 500;
+        color: #fff;
+      }
+      dialog p {
+        color: #ccd5d7;
+        line-height: 1.8;
+        font-size: 13px;
+      }
+      dialog .primary {
+        width: 100%;
+        margin-top: 16px;
+      }
+      .close {
+        font-size: 22px;
+        min-width: 34px;
+        min-height: 34px;
+      }
+      #phrases button {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        text-align: left;
+        padding: 12px 14px;
+        background: #ffffff10;
+        border-radius: 10px;
+      }
+      #phrases button:hover {
+        background: #ffffff22;
+      }
+      @media (max-width: 650px) {
+        #home {
+          justify-content: flex-end;
+          padding-bottom: 17vh;
+          background: linear-gradient(0deg, #061322d6, transparent 86%);
+        }
+        h1 {
+          font-size: clamp(56px, 17vw, 84px);
+        }
+        .actions {
+          margin-top: 36px;
+          gap: 10px;
+        }
+        #meta {
+          gap: 11px;
+          font-size: 13px;
+        }
+        #hud {
+          --x: 16px;
+        }
+        .primary {
+          padding: 0 18px;
+        }
+        #alt {
+          font-size: 23px;
+        }
+        select {
+          padding: 0 9px;
+        }
+        #info {
+          font-size: 10px;
+        }
+      }
+      @media (max-height: 510px) {
+        .actions {
+          margin-top: 16px;
+        }
+        #meta {
+          margin-top: 4px;
+        }
+        .brand {
+          position: static;
+          align-self: flex-start;
+          margin-bottom: 3px;
+        }
+        .eyebrow {
+          display: none;
+        }
+        h1 {
+          font-size: 56px;
+        }
+        #home {
+          justify-content: center;
+          padding-bottom: 4vh;
+        }
+        #info {
+          bottom: 7px;
+        }
+        footer {
+          bottom: 12px;
+        }
+        #notice {
+          bottom: 67px;
+        }
+      }
+      #summary {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 14px;
+        letter-spacing: 0.075em;
+        margin-top: 17px;
+        text-shadow: 0 1px 4px #0005;
+        width: max-content;
+        border-bottom: 1px solid #fff7;
+        padding: 6px 0;
+      }
+      #summary svg {
+        width: 16px;
+      }
+      #seasons {
+        display: flex;
+        gap: 3px;
+        width: max-content;
+        padding: 4px;
+        background: #0d1e3059;
+        border: 1px solid #ffffff40;
+        border-radius: 24px;
+        backdrop-filter: blur(12px);
+        position: absolute;
+        top: var(--y);
+        right: var(--x);
+      }
+      #seasons button {
+        border-radius: 17px;
+        padding: 6px 16px;
+        font-size: 13px;
+      }
+      #seasons [aria-pressed='true'] {
+        background: #fffbf4;
+        color: #192733;
+      }
+      #trip label {
+        margin: 15px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #trip select {
+        width: 71%;
+        border-radius: 12px;
+      }
+      #trip h2 {
+        font-family: serif;
+        font-size: 24px;
+      }
+      #trip p {
+        font-size: 12px;
+        margin: 12px 0 0;
+      }
+      .actions {
+        margin-top: 30px;
+        gap: 12px;
+      }
+      #clock {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        margin-left: 12px;
+        color: #ffe2a2;
+      }
+      #hud {
+        transition: opacity 0.7s;
+      }
+      #hud.quiet {
+        opacity: 0;
+      }
+      #hud.quiet:has(:focus-visible) {
+        opacity: 1;
+      }
+      #hud.quiet button {
+        pointer-events: none;
+      }
+      .brand {
+        top: calc(var(--y) + 7px);
+      }
+      @media (max-width: 650px) {
+        .brand {
+          letter-spacing: 0.13em;
+          gap: 7px;
+          font-size: 10px;
+        }
+        #seasons button {
+          padding: 5px 11px;
+        }
+        #home {
+          padding-bottom: 13vh;
+        }
+        .actions {
+          margin-top: 20px;
+        }
+        #summary {
+          font-size: 13px;
+        }
+        #clock {
+          display: block;
+          margin: 4px 0;
+        }
+      }
+      @media (max-height: 510px) {
+        .actions,
+        #meta,
+        #summary {
+          margin-top: 7px;
+        }
+        #home {
+          padding: 6vh var(--x);
+        }
+        #reset {
+          margin-top: 6px;
+        }
+      }
+      #warp {
+        padding: 12px 0;
+        border-block: 1px solid #ffffff22;
+        font-size: 14px;
+      }
+      #summitStudy {color:inherit;text-decoration-color:#ffffff65;text-underline-offset:4px}
+      #warp summary {
+        cursor: pointer;
+        color: #ffe2a5;
+      }
+      #warp p,
+      #shareHint {
+        font-size: 12px;
+        margin: 8px 0 0;
+      }
+      #meterJump {
+        accent-color: #efc681;
+        width: 100%;
+        margin: 6px 0;
+      }
+      #jump,
+      .subtle {
+        color: #ffda8f;
+      }
+      .subtle {
+        margin-top: 15px;
+        font-size: 14px;
+        display: block;
+      }
+      #chart {
+        cursor: crosshair;
+      }
+      #paper {
+        display: block;
+        margin: 14px auto;
+        width: 100%;
+        max-height: 52dvh;
+        object-fit: contain;
+      }
+      #traveler,
+      #link {
+        width: 100%;
+        border-radius: 10px;
+        padding: 12px;
+        background: #ffffff14;
+        color: white;
+        border: 1px solid #fff3;
+      }
+      #traveler::placeholder {
+        color: #cccfce;
+      }
+      #panel {
+        padding: 20px 23px;
+      }
+      #award {
+        width: min(446px, 92vw);
+      }
+      @media (max-height: 790px) {
+        #chart {
+          max-height: 24dvh;
+          object-fit: contain;
+          width: auto;
+          max-width: 100%;
+          margin: 12px auto;
+        }
+      }
+      #homeTools {
+        position: absolute;
+        display: flex;
+        top: var(--y);
+        right: var(--x);
+        align-items: center;
+        gap: 10px;
+      }
+      #homeTools #seasons {
+        position: static;
+      }
+      .language {
+        font-size: 12px;
+        min-height: 34px;
+        width: 92px;
+        padding: 0 8px;
+        background: #1123328f;
+      }
+      header .language {
+        margin-left: auto;
+      }
+      #panelTitle {
+        font-size: 17px;
+        letter-spacing: 0.025em;
+      }
+      html:lang(en) h1 {
+        letter-spacing: 0.025em;
+      }
+      html:lang(en) #meta,
+      html:lang(en) #summary {
+        letter-spacing: 0;
+        max-width: 100%;
+      }
+      #hud {
+        background: none;
+      }
+      #meter,
+      #compass {
+        text-shadow: 0 2px 5px #000c;
+      }
+      @media (max-width: 540px) {
+        #homeTools {
+          gap: 5px;
+        }
+        #homeTools .language {
+          width: 78px;
+          padding: 0 5px;
+          font-size: 11px;
+        }
+        #homeTools #seasons button {
+          padding: 6px 9px;
+          font-size: 11px;
+        }
+        #home .brand {
+          font-size: 9px;
+          gap: 4px;
+          letter-spacing: 0.04em;
+        }
+        #home .brand svg {
+          width: 24px;
+        }
+        #home .actions {
+          gap: 10px;
+        }
+        #home .actions button {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+        #summary {
+          max-width: 100%;
+          font-size: 12px;
+          letter-spacing: 0;
+          line-height: 1.6;
+          text-align: left;
+        }
+        #meta {
+          font-size: 12px;
+          gap: 8px;
+        }
+        #panel .row {
+          font-size: 12px;
+        }
+        #panelTitle {
+          font-size: 15px;
+        }
+        #panel header select {
+          width: 82px;
+        }
+      }
+      #home .brand span {
+        font: 500 clamp(14px, 1.3vw, 21px)/1.12 'Hiragino Mincho ProN', 'Songti SC', serif;
+        letter-spacing: 0.14em;
+      }
+      html:lang(en) #home .brand span {
+        font-family: Georgia, serif;
+        text-transform: uppercase;
+        font-size: clamp(12px, 1vw, 17px);
+      }
+      @media (max-width: 460px) {
+        html:lang(en) #home .brand span {
+          width: min-content;
+          font-size: 10px;
+        }
+      }
+      @media (max-width: 357px) {
+        html:lang(en) #homeTools #seasons button {
+          padding-inline: 6px;
+        }
+        html:lang(en) #home .brand span {
+          letter-spacing: 0.09em;
+        }
+        html:lang(en) #home .brand svg {
+          display: none;
+        }
+      }
+      #pad {
+        display: none;
+        position: absolute;
+        pointer-events: auto;
+        touch-action: none;
+        left: 22px;
+        bottom: 145px;
+        width: 92px;
+        height: 92px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid #fff5;
+        background: #0b162630;
+      }
+      #pad i {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        border: 1px solid #fffb;
+        background: #ffffffe0;
+        box-shadow: 0 2px 12px #0003;
+      }
+      @media (pointer: coarse) {
+        #pad {
+          display: flex;
+        }
+        #hud.quiet #pad {
+          pointer-events: none;
+        }
+      }
+      #summit {
+        position: absolute;
+        top: calc(var(--y) + 76px);
+        right: var(--x);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-wrap: wrap;
+        background: #0b1825ac;
+        border: 1px solid #fffa;
+        border-radius: 30px;
+        padding: 4px 9px;
+        backdrop-filter: blur(9px);
+        font-size: 12px;
+      }
+      #summit button {
+        padding: 9px 8px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+      #summit button:hover,
+      #sit[aria-pressed='true'] {
+        background: #fff3;
+      }
+      #population {
+        padding: 0 8px;
+        color: #ffdc90;
+        border-right: 1px solid #fff4;
+      }
+      #hud:has(#summit:not([hidden])) #notice {
+        bottom: 95px;
+      }
+      #drink:disabled {
+        opacity: 0.52;
+      }
+      #world {
+        transition: opacity 0.6s;
+      }
+      @media (max-height: 500px) {
+        #pad {
+          bottom: 26px;
+        }
+        #summit {
+          top: calc(var(--y) + 54px);
+        }
+      }
+      #places {
+        display: flex;
+        gap: 7px;
+        margin-top: 15px;
+      }
+      #places button,
+      #stackStone {
+        background: #ffffff14;
+        min-height: 43px;
+        padding: 9px 12px;
+        border-radius: 12px;
+        font-size: 13px;
+      }
+      #places button {
+        flex: 1;
+        padding: 9px 4px;
+      }
+      #places button:hover,
+      #stackStone:hover {
+        background: #ffffff27;
+      }
+      #stacker {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin: 8px auto 14px;
+        background: #0002;
+        border-radius: 14px;
+      }
+      #stackPreview {
+        width: 96px;
+        height: 92px;
+      }
+      #stackStone {
+        color: #ffdb8f;
+      }
+      #stackStone:disabled {
+        color: #fff8;
+      }
+      #stepMix {
+        max-width: 65%;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="world" aria-label="富士山三维地形"></canvas>
+    <section id="home">
+      <div class="brand">
+        <svg viewBox="0 0 38 24"><path d="M1 21Q12 16 16 4H23Q27 16 37 21ZM12 12L17 10L19 13L21 9L27 12" /></svg><span>山时</span>
+      </div>
+      <div id="homeTools">
+        <select class="language" aria-label="Language">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+        </select>
+        <div id="seasons">
+          <button id="summer" disabled aria-pressed="true">夏山</button
+          ><button id="winter" disabled aria-pressed="false">冬富士</button>
+        </div>
+      </div>
+      <div class="eyebrow">JAPAN　/　35° 22′ N</div>
+      <h1>富士山</h1>
+      <div id="meta">吉田上行线<i></i>五合目至山顶<i></i>6.69 km</div>
+      <button id="summary" disabled aria-label="设置起点、天气和速度">
+        <span id="choice">选择起点与天气</span
+        ><svg viewBox="0 0 24 24">
+          <path d="M3 7H8M13 7H21M3 17H14M19 17H21" />
+          <circle cx="10" cy="7" r="2.5" />
+          <circle cx="16" cy="17" r="2.5" />
+        </svg>
+      </button>
+      <div class="actions">
+        <button class="primary" id="tour" disabled>
+          <svg viewBox="0 0 24 24" style="fill: currentColor"><path d="M6 4L20 12L6 20Z" /></svg
+          ><span id="tourLabel">自动登山</span>
+        </button>
+        <button class="pill" id="start" disabled><span id="label">读取地形…</span></button>
+      </div>
+      <button hidden id="reset">从五合目重新出发</button>
+      <details id="info">
+        <summary>地理数据与说明</summary>
+        地形由<a href="https://maps.gsi.go.jp/development/demtile.html" target="_blank" rel="noopener"
+          >国土地理院 · 地理院タイル（標高）</a
+        >加工生成。步道与山屋 ©
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> ·
+        <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> ·
+        <a id="source" href="route.json" download="route.json">下载衍生数据</a>。<br />按<a
+          href="https://www.fujisan-climb.jp/comparison-of-routes/"
+          >官方参考</a
+        >的约 6.8 km、6 小时分配吉田上行时间。大砂走为单独的模拟下行段。仅供游戏，不能用于实地导航。<br />声音与材质 ·
+        Fantozzi、TinyWorlds、Corsica_S、qubodup、facemusic、Poly Haven（CC0）<!--CREDITS-->
+        <!--HOST_LINKS-->
+      </details>
+    </section>
+    <dialog id="trip">
+      <header>
+        <h2>行程设置</h2>
+        <button class="close" aria-label="关闭">×</button>
+      </header>
+      <label
+        >起点<select id="origin">
+          <optgroup label="吉田线 · 上行">
+            <option value="0">五合目 · 全程</option>
+            <option value="969">泉之泷 · 林间小径</option>
+            <option value="1756">六合目 · 砂砾坡</option>
+            <option value="3148">七合目 · 熔岩岩场</option>
+            <option value="4208">八合目 · 山屋群</option>
+            <option value="5477">本八合目 · 云海</option>
+            <option value="6261">九合目 · 登顶段</option>
+          </optgroup>
+          <optgroup label="御殿场线 · 下行"><option value="sand">大砂走 · 火山砂坡</option></optgroup>
+        </select></label
+      >
+      <label
+        >光景<select id="scene">
+          <option value="cycle">昼夜循环 · 自动观景</option>
+          <option value="night">月夜与星河</option>
+          <option value="day">流云至日落</option>
+          <option value="sunrise">黎明与日出</option>
+          <option value="sunset">日落与暮色</option>
+          <option value="change">雷雨后放晴</option>
+          <option value="storm">山中雷暴</option>
+        </select></label
+      >
+      <label
+        >节奏<select id="pace">
+          <option value="15">15×</option>
+          <option value="4">4×</option>
+          <option value="1">1×</option>
+        </select></label
+      >
+      <label
+        ><span>昼夜循环到终点后</span
+        ><select id="arrival">
+          <option value="loop">休息一分钟再出发</option>
+          <option value="stay">留下看风景</option>
+        </select></label
+      >
+      <p id="estimate"></p>
+      <p>
+        昼夜循环每 16
+        分钟一天，自动抵达后可选择停留或再出发。从五合目走完全程，可领取纪念证书。天气和时间为模拟效果。冬季沿用夏季轨迹，仅供虚拟体验。雷暴含闪光与雷声。
+      </p>
+      <p>到达山顶后可自由散步，匿名加入实时大厅。</p>
+      <button class="primary" id="apply">确定</button>
+    </dialog>
+    <section id="hud" hidden>
+      <div id="meter">
+        <span id="alt"></span> m<span id="clock"></span>
+        <div id="where"></div>
+      </div>
+      <button id="compass" title="回正视角 (C)" aria-label="面向步道">
+        <svg id="arrow" viewBox="0 0 20 22"><path d="M10 1L18 20L10 15L2 20Z" /></svg><span id="bearing"></span>
+      </button>
+      <button class="round" id="mapButton" aria-label="路线图与进度">
+        <svg viewBox="0 0 24 24"><path d="M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21" /></svg>
+      </button>
+      <div id="notice" role="status"></div>
+      <div id="pad" role="group" aria-label="移动"><i></i></div>
+      <div id="summit" hidden>
+        <span id="population" aria-live="polite"></span>
+        <button id="sit">坐下</button><button id="drink">喝水</button><button id="wave">挥手</button>
+      </div>
+      <footer>
+        <button class="round" id="mark" aria-label="留一座石塔" title="留一座石塔">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 20Q1 16 7 15H17Q23 16 21 20ZM6 14Q4 10 10 9H15Q20 10 18 14ZM9 8Q8 3 12 3Q16 3 15 8Z" />
+          </svg>
+        </button>
+        <button class="pill" id="walk">开始行走</button>
+        <button class="round" id="sound" aria-label="切换环境音">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19" />
+            <path id="muted" d="M3 3L21 21" style="display: none" />
+          </svg>
+        </button>
+      </footer>
+    </section>
+    <dialog id="panel">
+      <header>
+        <h2 id="panelTitle">吉田上行线</h2>
+        <select class="language" aria-label="Language">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+        </select>
+        <button class="close" aria-label="关闭">×</button>
+      </header>
+      <canvas width="680" height="440" id="chart"></canvas>
+      <div class="row"><span id="distance"></span><b id="time"></b></div>
+      <div class="row"><span id="next"></span><b id="eta"></b></div>
+      <div class="row">
+        <button id="back">保存并返回</button
+        ><select id="speed" aria-label="更改行进倍率"></select>
+      </div>
+      <div class="row">
+        <span>光景</span
+        ><select id="skyMode" aria-label="切换光景"></select>
+      </div>
+      <label class="row"
+        ><span>脚步声</span
+        ><select id="stepMix">
+          <option value="0">只听环境</option>
+          <option value="35">轻声</option>
+          <option value="65">柔和</option>
+          <option value="100">清晰</option>
+        </select></label
+      >
+      <details id="warp">
+        <summary>穿梭到沿途任意位置</summary>
+        <div class="row"><output id="target"></output><button id="jump">到这里</button></div>
+        <input type="range" id="meterJump" min="0" step="1" aria-label="沿步道穿梭" />
+        <p>拖动滑杆或点地图选位置。穿梭不计入登顶，原进度会保留。</p>
+      </details>
+      <div id="places">
+        <button id="visitPeak">山顶广场</button><button id="shop">山顶商店</button><button id="rim">火山口</button>
+      </div>
+      <!--SUMMIT_VIEW-->
+      <p id="socialInfo">到达山顶后可自由散步，匿名加入实时大厅。</p>
+      <button class="subtle" id="returnTrip" hidden>回到原行程</button>
+      <button class="subtle" id="diploma" hidden>查看登顶证书</button>
+      <button class="primary" id="resume">返回步道</button>
+    </dialog>
+    <dialog id="notes">
+      <header>
+        <h2>留下石塔</h2>
+        <button class="close" aria-label="关闭">×</button>
+      </header>
+      <p id="stoneInfo">下次用这个浏览器经过这里时，你会遇见这座石塔和它留的话。</p>
+      <div id="stacker">
+        <canvas id="stackPreview" width="192" height="184"></canvas><button id="stackStone"></button>
+      </div>
+      <div id="phrases"></div>
+      <button id="share" class="subtle">复制此刻的风景链接</button>
+      <p id="shareHint">同一地点、朝向和天空。先在这里留下石塔，还可以一起分享鼓励。</p>
+      <input id="link" readonly hidden aria-label="风景链接" />
+    </dialog>
+    <dialog id="award">
+      <header>
+        <h2>登顶证书</h2>
+        <button class="close" aria-label="关闭">×</button>
+      </header>
+      <canvas id="paper" width="1160" height="1440"></canvas>
+      <input id="traveler" maxlength="20" placeholder="署名（选填，仅在本机）" aria-label="证书署名" />
+      <button class="primary" id="download">保存证书图片</button>
+    </dialog>
+    <script>
+      /*CODE*/
+    </script>
+  </body>
+</html>

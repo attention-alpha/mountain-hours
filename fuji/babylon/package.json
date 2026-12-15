@@ -1,0 +1,9 @@
+{
+  "name":"fuji-summit-babylon",
+  "version":"0.1.0",
+  "private":true,
+  "type":"module",
+  "scripts":{"build":"node build.mjs","test":"node --test test.mjs"},
+  "dependencies":{"@babylonjs/core":"9.40.0"},
+  "devDependencies":{"esbuild":"0.28.2","sharp":"0.35.6"}
+}

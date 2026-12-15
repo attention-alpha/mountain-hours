@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111719">
+<title>山の時 · 富士山 · 山頂の見比べ</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;color:#f2efe9;background:#111719;font:14px/1.55 system-ui,"Hiragino Sans","Yu Gothic",sans-serif;--muted:#aab3b6;--hair:#ffffff21;--accent:#ffd0a5}
+body{margin:0;min-height:100svh;padding:0 3vw}
+main{width:min(1220px,max(65vw,calc((100svh - 284px)*16/9)));max-width:100%;margin:auto;padding:clamp(19px,3vh,38px) 0 21px}
+header,.modes,.lower,.actions,.credit,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{margin-bottom:16px}
+h1{font:500 clamp(23px,2.3vw,34px)/1.22 "Hiragino Mincho ProN","Songti SC",Georgia,serif;margin:4px 0}
+small{color:var(--accent);font-size:10px;font-weight:650;letter-spacing:.23em}
+select,button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;letter-spacing:.018em;text-underline-offset:4px;touch-action:manipulation}
+select,button{border-radius:7px}
+select{background:#233035;padding:8px 10px;border:1px solid var(--hair)}
+nav{flex:1;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+button{padding:8px 12px;color:var(--muted)}
+button[aria-pressed=true]{background:#efe7da;color:#252526}
+button:hover:not([aria-pressed=true]),a:hover{color:#ffd0a5}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.time{color:var(--muted);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#frame{margin:13px 0;position:relative;background:#222b2f;isolation:isolate;overflow:hidden;aspect-ratio:16/9;border-radius:6px;--split:45%;font-size:12px;user-select:none}
+#frame img{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#la{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#frame output{position:absolute;top:13px;background:#10161bb3;letter-spacing:.04em;padding:5px 11px;border-radius:5px;backdrop-filter:blur(7px)}
+#left{left:13px}#right{right:13px}
+#bar{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#fff8ed;margin-left:-1px;box-shadow:0 0 7px #0005}
+#bar svg{width:43px;height:43px;position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);filter:drop-shadow(1px 2px 8px #19202365)}
+input{cursor:ew-resize;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;touch-action:pan-y}
+#frame:focus-within svg circle{stroke:var(--accent);stroke-width:4}
+#frame.busy{opacity:.63}
+#frame[data-full] #bar,#frame[data-full=left] #right,#frame[data-full=right] #left{display:none}
+.actions{gap:9px}
+.destinations{display:flex;gap:16px;margin-left:12px;white-space:nowrap}
+@media(max-width:710px){.destinations{width:100%;margin:6px 0 0;justify-content:space-between;border-top:1px solid var(--hair);padding-top:5px}.actions button{flex:1}}
+.actions a{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-size:13px}
+.actions button{font-size:12px;padding:7px 9px;background:#ffffff0a}
+.actions button[aria-pressed=true]{background:#ffffff20;color:white}
+p{margin:5px 0;color:var(--muted);font-size:12px}
+#hint{font-size:13px}
+.credit{border-top:1px solid var(--hair);padding-top:11px;margin-top:14px;align-items:flex-start}
+.credit p{margin:0;font-size:11px;color:#939da2}
+.credit p:last-child{flex:none}
+@media(max-width:980px){main{width:100%}.lower{flex-wrap:wrap;gap:6px}.modes{gap:4px}.credit{flex-wrap:wrap}}
+@media(max-width:710px){
+body{padding:0 4vw}
+nav{gap:0 2px}
+button{font-size:13px;padding:8px 9px}
+#frame{margin:13px -4vw;border-radius:0}
+header{flex-wrap:wrap;gap:10px}
+.modes{align-items:flex-start;flex-wrap:wrap}
+#pair{order:2;margin-left:auto}
+.actions{width:100%;justify-content:space-between;flex-wrap:wrap}
+.actions a{padding:6px 0}
+#frame output{font-size:10px;padding:4px 7px;top:9px}
+#left{left:9px}#right{right:9px}
+#bar svg{width:33px;height:33px}
+#hint{width:100%}
+.credit{gap:10px}
+}
+@media(max-width:500px){.modes nav{flex:1 1 100%;justify-content:space-between;gap:0}.modes button{padding:7px 5px;font-size:12px}#frame{margin-top:9px}#lang{font-size:12px}.actions{gap:5px}}
+@media(max-width:360px){h1{font-size:18px}header{gap:7px}.modes button{font-size:11px;padding:7px 4px}#bar svg{width:28px;height:28px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><small><span id="brand">山の時</span>　/　吉田口</small><h1 id="title"></h1></div>
+ <select id="lang" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="zh">中文</option></select>
+</header>
+<div class="modes">
+ <nav id="spots"></nav><span id="hour" class="time"></span>
+ <select id="pair"></select>
+</div>
+<div id="frame" class="busy">
+ <img id="rb" width="1280" height="720" alt=""><img id="la" width="1280" height="720" alt="">
+ <output id="left"></output><output id="right"></output>
+ <div id="bar"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="19" fill="#fff8ee"/><path d="M18.5 16l-6 6 6 6m7-12 6 6-6 6" stroke="#272727" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></div>
+ <input type="range" id="split" min="0" max="100" step="0.1" value="45" aria-label="Compare">
+</div>
+<div class="lower">
+ <p id="hint" aria-live="polite"></p>
+ <div class="actions"><button id="one"></button><button id="both"></button><button id="two"></button><div class="destinations"><a id="hike"></a><a id="play"></a></div></div>
+</div>
+<div class="credit">
+ <p id="caption"></p>
+ <p><a href="https://maps.gsi.go.jp/development/">国土地理院</a> 地理院タイル加工 · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> · <a href="../../CREDITS.md">Credits</a></p>
+</div>
+</main>
+<script>
+const visits=/*POSTCARDS*/{};
+const photos=Object.keys(visits);
+const hours=['05:19','17:30','05:19','05:05','18:29','22:07','06:45'];
+const words={
+ ja:['山頂を見比べる','神社 登り道 火口 御来光 夕暮れ 星空 雪景色','旧版','登山版','境界線を左右に動かして比較できます。','分割','登山版で歩く ↗','同じ平面位置、方角、画角、時刻で撮影したブラウザ画面。旧版は更新前の登山版です。登山版と Babylon.js は新しい建物を共有し、足元の高さは各地形に従います。','表示する組み合わせ','画像を読み込めませんでした。'],
+ en:['Views from the summit','Shrine Steps Crater Sunrise Sunset Stars Winter','Previous','Full hike','Drag the line to compare.','Split','Open full hike ↗','Browser captures from the same horizontal position, direction, field of view and time of day. Full hike and Babylon.js share the updated buildings. Eye height follows each terrain.','Compare versions','Image unavailable.'],
+ zh:['从同一个机位看山顶','神社 木阶 火口 日出 日落 星空 积雪','旧版','登山版','拖动分界线看细节，也可以点版本名看整幅画面。','对照','进入登山版 ↗','三组画面均为浏览器截图，平面位置、朝向、视角和时刻相同。旧版为更新前的登山版。新版登山与 Babylon.js 共用建筑模型，眼高随各自地形变化。','对比版本','图片未能加载。']
+};
+const el=id=>document.getElementById(id);
+const frames={};
+const imagePath=(version,place)=>frames[version+'-'+place]||version+'-'+place+'.webp';
+let locale=new URLSearchParams(location.search).get('lang');
+try{locale||=localStorage.getItem('fuji.lang')}catch{}
+el('lang').value=Object.hasOwn(words,locale)?locale:'ja';
+const pairs=['ac','bc','ab'];
+let scene=Math.max(0,photos.indexOf(location.hash.slice(1))),epoch=0;
+function setSlide(p){
+ const f=el('frame');
+ el('split').value=p;
+ f.style.setProperty('--split',p+'%');
+ delete f.dataset.full;
+ if(p===0||p===100)f.dataset.full=p===0?'right':'left';
+ for(const [id,active] of [['one',p===100],['both',p>0&&p<100],['two',p===0]])
+   el(id).setAttribute('aria-pressed',String(active));
+}
+async function update(){
+ const lang=el('lang').value,w=words[lang],stamp=++epoch;
+ const labels={a:w[2],b:w[3],c:'Babylon.js'};
+ document.documentElement.lang=lang;
+ el('brand').textContent={ja:'山の時',zh:'山时',en:'Mountain Hours'}[lang];
+ document.title=el('brand').textContent+' · Fuji · '+w[0];
+ const mode=el('pair').value||'ac',place=photos[scene];
+ const spots=w[1].split(' ');
+ el('title').textContent=w[0];
+ el('hour').textContent=hours[scene];
+ el('spots').setAttribute('aria-label',w[0]);
+ for(const [i,but] of Array.from(el('spots').children).entries()){
+   but.textContent=spots[i];but.setAttribute('aria-pressed',String(scene===i));
+ }
+ el('pair').setAttribute('aria-label',w[8]);
+ for(const opt of el('pair').options)opt.textContent=labels[opt.value[0]]+' / '+labels[opt.value[1]];
+ const [a,b]=mode;
+ el('left').value=el('one').textContent=labels[a];
+ el('right').value=el('two').textContent=labels[b];
+ el('both').textContent=w[5];
+ el('hike').textContent=w[6];el('hike').href='../../?lang='+lang+visits[place];
+ el('play').textContent={zh:'进入 Babylon.js ↗',ja:'Babylon.js で歩く ↗',en:'Open Babylon.js ↗'}[lang];el('play').href='../?lang='+lang+'#'+place;
+ el('caption').textContent=w[7];el('hint').textContent=w[4];
+ el('split').setAttribute('aria-label',w[4]);
+ el('frame').classList.add('busy');
+ try{
+   const images=await Promise.all([a,b].map(async version=>{
+     const image=new Image();image.src=imagePath(version,place);await image.decode();return image;
+   }));
+   if(epoch!==stamp)return;
+   el('la').src=images[0].src;el('rb').src=images[1].src;
+   el('la').alt=spots[scene]+' · '+labels[a];el('rb').alt=spots[scene]+' · '+labels[b];
+   el('frame').classList.remove('busy');
+ }catch{if(epoch===stamp)el('hint').textContent=w[9]}
+}
+photos.forEach((key,i)=>{
+ const b=document.createElement('button');
+ b.id='show-'+key;b.onclick=()=>{location.hash=key};
+ el('spots').append(b);
+});
+for(const key of pairs)el('pair').add(new Option('',key));
+el('lang').onchange=el('pair').onchange=update;
+addEventListener('hashchange',()=>{scene=Math.max(0,photos.indexOf(location.hash.slice(1)));update()});
+el('split').oninput=e=>setSlide(Number(e.target.value));
+el('one').onclick=()=>setSlide(100);el('two').onclick=()=>setSlide(0);el('both').onclick=()=>setSlide(50);
+setSlide(45);update();
+</script>
+</body></html>
