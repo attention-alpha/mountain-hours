@@ -16,7 +16,7 @@
     "setup:summit": "npm --prefix fuji/babylon ci --ignore-scripts --no-audit --no-fund",
     "serve": "node tools/serve.cjs dist/fuji",
     "serve:release": "node tools/serve.cjs dist/fuji-public",
-    "test": "node fuji/test.js && node --test fuji/babylon/test.mjs test/distribution.test.cjs",
+    "test": "node fuji/test.js && node --test fuji/babylon/test.mjs test/distribution.test.cjs test/sky-astro.test.cjs",
     "test:browser": "node tools/check-browser.cjs",
     "test:endurance": "node tools/summit-endurance.cjs",
     "test:hike": "node tools/hike-endurance.cjs"

@@ -26,6 +26,8 @@ const code = [
   'trail.js',
   'geology.js',
   'celestial.js',
+  'vendor/astronomy-engine/astronomy.browser.min.js',
+  'sky-astro.js',
   'landscape.js',
   'clasts.js',
   'footsteps.js',
@@ -37,6 +39,15 @@ const code = [
   .map((file) => {
     const src = read(file);
     if (file === 'plaza.mjs') return src.replaceAll('export function', 'function');
+    // Vendored UMD bundle: give it a private CommonJS shell so it defines one global and nothing else.
+    if (file.startsWith('vendor/astronomy-engine/')) {
+      return (
+        '/* astronomy-engine 2.1.19, MIT, see CREDITS.md */\n' +
+        'const Astronomy = (() => {\nconst module = { exports: {} }, exports = module.exports;\n' +
+        src +
+        '\nreturn module.exports;\n})();\n/* end astronomy-engine */'
+      );
+    }
     if (!release || file !== 'game.js') return src;
     const a = src.indexOf("  if (new URLSearchParams(location.search).has('test'))");
     const b = src.indexOf('  requestAnimationFrame(frame);', a);

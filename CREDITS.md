@@ -12,6 +12,8 @@ Photographs in hiking guides were visual references only.
 
 The optional summit walk bundles [Babylon.js](https://github.com/BabylonJS/Babylon.js) under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 The build copies the upstream license and NOTICE into the summit directory.
+Real sunrise, sunset, Moon and sidereal time come from [astronomy-engine](https://github.com/cosinekitty/astronomy) 2.1.19 by Don Cross, under the MIT License (© 2019-2023 Don Cross).
+The unmodified bundle and its [license](https://github.com/attention-alpha/mountain-hours/blob/main/fuji/vendor/astronomy-engine/LICENSE) are in `fuji/vendor/astronomy-engine/`; the notice also stays in the bundle's header inside the built page.
 The MIT grant for source code does not replace the terms of geodata, third-party software or assets.
 
 ## Geography
