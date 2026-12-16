@@ -32,7 +32,7 @@ test('Offline file contains byte-identical assets, credits and Japanese defaults
   assert.match(doc, /<html lang="ja">/);
   assert.match(doc, /山の時 · 富士山/);
   assert.match(doc, /Mountain Hours/);
-  assert.match(doc, /Copyright \(c\) 2026 KUN/);
+  assert.match(doc, /Copyright \(c\) 2026 YANG KUN/);
   assert.doesNotMatch(doc, /href="\.\/(summit\/|CREDITS.md)"/);
   const credits = doc.match(/href="data:text\/markdown;base64,([^"]+)"/)[1];
   assert.deepEqual(Buffer.from(credits, 'base64'), fs.readFileSync(path.join(repo, 'CREDITS.md')));
