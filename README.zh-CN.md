@@ -4,9 +4,9 @@
 
 你可以自己走完富士山，也可以把它放在书桌旁，听着碎石上的脚步声，看云海慢慢变亮。
 
-[![游戏实拍，火口边缘的日出](fuji/babylon/compare/c-east.webp)](https://fuji.attention-alpha.com/summit/?lang=zh#east)
+[![游戏实拍，火口边缘的日出](fuji/babylon/compare/c-east.webp)](https://yamanotoki.jp/summit/?lang=zh#east)
 
-[吉田线登山](https://fuji.attention-alpha.com/?lang=zh) · [从神社走到火口](https://fuji.attention-alpha.com/summit/?lang=zh) · [同机位画面对比](https://fuji.attention-alpha.com/summit/compare/?lang=zh)
+[吉田线登山](https://yamanotoki.jp/?lang=zh) · [从神社走到火口](https://yamanotoki.jp/summit/?lang=zh) · [同机位画面对比](https://yamanotoki.jp/summit/compare/?lang=zh)
 
 以上链接打开现有演示站，标题和联机功能可能与仓库版本有差异。
 

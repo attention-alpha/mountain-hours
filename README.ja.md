@@ -4,9 +4,9 @@
 
 本を読むあいだも、山の時間は流れていく。
 
-[![火口の縁から眺める御来光。山頂散策のゲーム画面](fuji/babylon/compare/c-east.webp)](https://fuji.attention-alpha.com/summit/?lang=ja#east)
+[![火口の縁から眺める御来光。山頂散策のゲーム画面](fuji/babylon/compare/c-east.webp)](https://yamanotoki.jp/summit/?lang=ja#east)
 
-[吉田ルートを歩く](https://fuji.attention-alpha.com/?lang=ja) · [久須志神社から火口へ](https://fuji.attention-alpha.com/summit/?lang=ja) · [同じ場所の景色を見比べる](https://fuji.attention-alpha.com/summit/compare/?lang=ja)
+[吉田ルートを歩く](https://yamanotoki.jp/?lang=ja) · [久須志神社から火口へ](https://yamanotoki.jp/summit/?lang=ja) · [同じ場所の景色を見比べる](https://yamanotoki.jp/summit/compare/?lang=ja)
 
 リンク先は公開中のデモです。タイトルやオンライン機能がこのリポジトリの内容と異なる場合があります。
 
