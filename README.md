@@ -4,9 +4,9 @@
 
 Walk Mount Fuji at your own pace, or let the trail unfold while you read.
 
-[![Sunrise on the rim of Mount Fuji in the Babylon.js summit walk](fuji/babylon/compare/c-east.webp)](https://fuji.attention-alpha.com/summit/?lang=en#east)
+[![Sunrise on the rim of Mount Fuji in the Babylon.js summit walk](fuji/babylon/compare/c-east.webp)](https://yamanotoki.jp/summit/?lang=en#east)
 
-[Hike the Yoshida Trail](https://fuji.attention-alpha.com/?lang=en) · [Walk from the shrine to the crater](https://fuji.attention-alpha.com/summit/?lang=en) · [Compare the views](https://fuji.attention-alpha.com/summit/compare/?lang=en)
+[Hike the Yoshida Trail](https://yamanotoki.jp/?lang=en) · [Walk from the shrine to the crater](https://yamanotoki.jp/summit/?lang=en) · [Compare the views](https://yamanotoki.jp/summit/compare/?lang=en)
 
 These links open the hosted demo. Its branding and online features may differ from this build.
 
