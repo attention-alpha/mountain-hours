@@ -2,7 +2,7 @@
 
 第一人称登山游戏。主线沿用 Cold Smoke 项目中的向量、相机、WebGL 2 资源管理、地理投影与高程瓦片解码工具。首次打开默认为日语，可从首页右上角或地图切换至英语或简体中文，偏好仅保存在本机。线路包括吉田上行线和御殿场大砂走下行段。
 
-[山顶漫步与同机位对照](babylon/README.md) 是独立的 Babylon.js 单人试作。联合构建的登山版可从地图面板进入，也可直接打开 [/summit/](https://fuji.attention-alpha.com/summit/) 和 [/summit/compare/](https://fuji.attention-alpha.com/summit/compare/)。两个页面都支持 `?lang=zh`、`?lang=en` 和 `?lang=ja`。链接中的语言只决定本次显示，手动选择才会更新本机偏好。
+[山顶漫步与同机位对照](babylon/README.md) 是独立的 Babylon.js 单人试作。联合构建的登山版可从地图面板进入，也可直接打开 [/summit/](https://yamanotoki.jp/summit/) 和 [/summit/compare/](https://yamanotoki.jp/summit/compare/)。两个页面都支持 `?lang=zh`、`?lang=en` 和 `?lang=ja`。链接中的语言只决定本次显示，手动选择才会更新本机偏好。
 
 ## 本地运行
 
